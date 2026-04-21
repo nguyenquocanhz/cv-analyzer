@@ -1,0 +1,101 @@
+# =============================================================
+#  ATS CV Scanner - Cấu hình tiêu chí tuyển dụng
+# =============================================================
+
+job:
+  title: "Senior Python Developer"
+  company: "Gems Software"
+  department: "Engineering"
+
+# ---------------------------------------------------------------
+# KEYWORDS - Phân loại theo nhóm, mỗi keyword khớp = +điểm
+# ---------------------------------------------------------------
+criteria:
+  # Kỹ năng kỹ thuật bắt buộc (weight cao hơn)
+  technical_required:
+    weight: 2.0
+    keywords:
+      - python
+      - django
+      - fastapi
+      - flask
+      - rest api
+      - postgresql
+      - mysql
+      - docker
+
+  # Kỹ năng kỹ thuật phụ
+  technical_bonus:
+    weight: 1.0
+    keywords:
+      - redis
+      - celery
+      - kubernetes
+      - aws
+      - gcp
+      - azure
+      - microservices
+      - graphql
+      - ci/cd
+      - github actions
+
+  # Kinh nghiệm & vai trò
+  experience:
+    weight: 1.5
+    keywords:
+      - senior
+      - lead
+      - architect
+      - 3 years
+      - 4 years
+      - 5 years
+      - 6 years
+      - "3+ years"
+      - "4+ years"
+      - "5+ years"
+
+  # Soft skills & chứng chỉ
+  soft_and_certs:
+    weight: 0.5
+    keywords:
+      - agile
+      - scrum
+      - teamwork
+      - problem solving
+      - communication
+      - aws certified
+      - google cloud certified
+      - english
+
+# ---------------------------------------------------------------
+# Ngưỡng điểm
+# ---------------------------------------------------------------
+scoring:
+  accept_threshold: 6.0       # >= điểm này → accepted + Telegram
+  max_possible: 20.0          # để normalize % hiển thị
+
+# ---------------------------------------------------------------
+# Telegram
+# ---------------------------------------------------------------
+telegram:
+  bot_token: ""               # Điền vào .env: TELEGRAM_BOT_TOKEN
+  chat_id: ""                 # Điền vào .env: TELEGRAM_CHAT_ID
+
+# ---------------------------------------------------------------
+# Email (SMTP)
+# ---------------------------------------------------------------
+email:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  sender_email: ""            # Điền vào .env: EMAIL_SENDER
+  sender_password: ""         # Điền vào .env: EMAIL_PASSWORD
+  sender_name: "Gems Software HR"
+
+# ---------------------------------------------------------------
+# Thư mục
+# ---------------------------------------------------------------
+folders:
+  inbox:    "cvs/inbox"
+  accepted: "cvs/accepted"
+  rejected: "cvs/rejected"
+  logs:     "logs"
